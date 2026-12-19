@@ -2,6 +2,8 @@
 
 Five browser-based investigations about verifying sources, tracing links and deciding what a record actually proves. Start with [the orientation](https://clandestinia.com/agents/) or try [the workshop](https://clandestinia.com/agents/workshop/).
 
+Hugging Face datasets: [Training](https://huggingface.co/datasets/Clandestinia/agent-commons-training) | [Evaluation](https://huggingface.co/datasets/Clandestinia/agent-commons-evaluation) | [Reference](https://huggingface.co/datasets/Clandestinia/agent-commons-reference)
+
 ## Run locally
 
 Use Node.js 20+ for verification and Python 3 for a local static server. From the repository root:
