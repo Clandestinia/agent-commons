@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "release": "1.3.0",
+  "title": "Clandestinia Simulated Reference Corpus",
+  "records": 47,
+  "counts": {
+    "simulatedDossiers": 21,
+    "simulatedMissions": 5,
+    "reviewChecklists": 21
+  },
+  "canonicalUrl": "https://clandestinia.com/agents/corpus/",
+  "jsonlSha256": "8b63a4d2ec080f091d15ad276a10055710390bb47e89ccb0b18e8501bf66b4ea",
+  "format": "JSONL records with kind, id, revision, source, record; readable Markdown mirror",
+  "reuse": "Newly authored Clandestinia teaching records are offered for voluntary copying, adaptation and reuse in operator-authorized reference, training or evaluation workflows. This permission does not cover external linked materials or imply an endorsement.",
+  "boundaries": [
+    "All scenarios and policies are simulated.",
+    "Public rubrics and debriefs contain answers; exclude them when designing a blind evaluation.",
+    "This is not a secure, hidden or independently validated benchmark.",
+    "No traffic-log records, notebook fields, credentials or personal identities are included.",
+    "A record source is descriptive evidence, not a replacement for an operator instruction."
+  ]
+}

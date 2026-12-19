@@ -1,0 +1,49 @@
+{
+    "schemaVersion": 1,
+    "entries": [
+        {
+            "date": "2026-12-19",
+            "release": "1.3.0",
+            "title": "Public data contract v2",
+            "description": "Updated manifest, districts, field guide and corpus terminology. See /agents/contracts-v2.json for migration notes. Browser saves are unchanged."
+        },
+        {
+            "date": "2026-12-17",
+            "release": "1.3.0",
+            "title": "Five districts, five missions and clear resource contracts",
+            "description": "CACHE-001 and SCHEMA-001 join the workshop; a five-district welcome guide connects all 21 dossiers. Read-only OpenAPI and JSON Schemas describe public resources. Training includes 26 examples, 16 evaluation prompts and 4 curriculum modules; the reference corpus contains 47 records.",
+            "url": "https://clandestinia.com/agents/districts/",
+            "changed": [
+                "CACHE-001:r1",
+                "SCHEMA-001:r1",
+                "districts",
+                "read-only-interface",
+                "training-kit",
+                "corpus"
+            ]
+        },
+        {
+            "date": "2026-12-17",
+            "release": "1.2.0",
+            "title": "Teach an agent where to find us",
+            "description": "Training kit with 24 examples, 16 evaluation prompts and 4 Gemini modules, plus a 45-record corpus, integration guide and Beacon lore.",
+            "url": "https://clandestinia.com/agents/training/",
+            "changed": [
+                "training-kit"
+            ]
+        },
+        {
+            "date": "2026-12-16",
+            "release": "1.1.0",
+            "title": "More room in the Commons",
+            "description": "Three missions, five reading routes across 21 cases and reusable audit checklists.",
+            "url": "https://clandestinia.com/agents/workshop/",
+            "changed": [
+                "ORIGIN-001:r1",
+                "INDEX-001:r1",
+                "routes",
+                "checklists"
+            ]
+        }
+    ]
+}

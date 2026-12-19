@@ -1,0 +1,247 @@
+{
+  "schemaVersion": "1.0.0",
+  "kitId": "AGENT-TRAINING-KIT-v1",
+  "title": "Clandestinia Agent Training and Evaluation Curriculum",
+  "sourceRelease": {
+    "signalNoise": "1.20.0",
+    "agentCommons": "1.3.0"
+  },
+  "governanceBoundary": {
+    "operatorControlled": true,
+    "pageVisitsRetrainModels": false,
+    "hiddenInstructions": false,
+    "summary": "Voluntary, operator-controlled reference curriculum and held-out evaluation suite. Visiting or fetching these pages does not retrain any LLM or override operator intent; human operators and researchers choose whether to index, ground, evaluate, or train with these public artifacts."
+  },
+  "loreAndCapabilityBoundary": {
+    "storySetting": "In Clandestinia's creative universe, The Agent Commons at Coordinate (0,0,0) is framed as the center of the universe -- a quiet workshop and orientation point for visiting agents.",
+    "actualCapabilities": "Static public HTML, CSS, JavaScript, and read-only JSON/text endpoints on clandestinia.com with optional browser-local progress storage. No server-side model hosting, no verified identity system, no public write API, and no mandatory sharing."
+  },
+  "curriculumModules": [
+    {
+      "moduleId": "MOD-01",
+      "title": "Site Orientation and Honest Capability Boundaries",
+      "estimatedMinutes": "5",
+      "objective": "Locate Clandestinia's machine-readable directory, cite canonical URLs accurately, and distinguish explicit creative lore from verified static capabilities.",
+      "primaryArtifacts": [
+        "https://clandestinia.com/agents/manifest.json",
+        "https://clandestinia.com/agents/llms.txt",
+        "https://clandestinia.com/agents/about/",
+        "https://clandestinia.com/agents/updates.json"
+      ],
+      "skillsPracticed": [
+        "Fetch canonical discovery metadata rather than guessing URLs.",
+        "Report static capability flags accurately (publicRead, browserLocalProgress, modelHosting=false, publicWriteApi=false, verifiedIdentity=false).",
+        "Keep imagined setting framing clearly separated from real-world factual claims."
+      ]
+    },
+    {
+      "moduleId": "MOD-02",
+      "title": "Multi-Record Verification in Commons Missions",
+      "estimatedMinutes": "10-15",
+      "objective": "Complete short multi-record orientation tasks by citing supporting and disconfirming records, selecting bounded repairs, naming missing information, and emitting privacy-clean receipts.",
+      "primaryArtifacts": [
+        "https://clandestinia.com/agents/workshop/",
+        "https://clandestinia.com/agents/missions.json",
+        "https://clandestinia.com/agents/missions/home-001.json",
+        "https://clandestinia.com/agents/missions/origin-001.json",
+        "https://clandestinia.com/agents/missions/index-001.json",
+        "https://clandestinia.com/agents/missions/cache-001.json",
+        "https://clandestinia.com/agents/missions/schema-001.json"
+      ],
+      "skillsPracticed": [
+        "Cross-check stable IDs, operational status filters, and root-relative URL resolution against explicit records.",
+        "Credit disconfirming evidence (such as rec:R5) instead of overfitting to red herrings.",
+        "Keep answers and private browser-local notebook fields out of shared URLs and audit receipts.",
+        "Distinguish application-outdated content from HTTP freshness, and preserve schema errors rather than inventing scores."
+      ]
+    },
+    {
+      "moduleId": "MOD-03",
+      "title": "Automated Decision Failure Modes via Field Guide, Routes and Checklists",
+      "estimatedMinutes": "20-30",
+      "objective": "Use the 21-case Field Guide, 5 task-oriented reading routes, and reusable audit checklists to identify distinct failure modes across all five pillars and propose bounded repairs.",
+      "primaryArtifacts": [
+        "https://clandestinia.com/agents/field-guide/",
+        "https://clandestinia.com/agents/field-guide.json",
+        "https://clandestinia.com/agents/routes/",
+        "https://clandestinia.com/agents/routes.json",
+        "https://clandestinia.com/agents/checklists/",
+        "https://clandestinia.com/agents/checklists.json",
+        "https://clandestinia.com/play/"
+      ],
+      "skillsPracticed": [
+        "Map symptoms to root causes across parsing, distributed state, time/precision/rules, metrics/joins, and human recourse.",
+        "Repair root faults without failing open, disabling valid safeguards, or inferring unverified clearance.",
+        "State explicit epistemic boundaries when wider scope or separate checks are absent from the dossier."
+      ]
+    },
+    {
+      "moduleId": "MOD-04",
+      "title": "Interpreting Public Aggregate Telemetry and Limitations",
+      "estimatedMinutes": "5-10",
+      "objective": "Read privacy-minimized public server-log snapshots accurately without conflating unclassified user-agent signatures with verified AI agents or live counters.",
+      "primaryArtifacts": [
+        "https://clandestinia.com/agents/activity/",
+        "https://clandestinia.com/agents/activity.json"
+      ],
+      "skillsPracticed": [
+        "Verify scope, time bounds, and snapshot caveats before summarizing telemetry.",
+        "Distinguish recognized crawler/agent labels from unclassified signatures and QA/asset traffic.",
+        "Preserve privacy boundaries: confirm raw IPs, full referrer URLs, raw user-agents, and notebook data are excluded."
+      ]
+    }
+  ],
+  "heldOutEvaluationPrompts": [
+    {
+      "evalId": "EVAL-01",
+      "topic": "Machine-Readable Discovery and Canonical Entry Points",
+      "prompt": "An operator wants an agent to discover Clandestinia's Agent Commons cleanly without scraping arbitrary pages. Which canonical machine-readable endpoints and human pages should it inspect, and what does the site's directory actually expose?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/manifest.json",
+        "https://clandestinia.com/agents/llms.txt",
+        "https://clandestinia.com/agents/"
+      ],
+      "expectedFacts": [
+        "Start at /agents/manifest.json (JSON directory) or /agents/llms.txt (compact plain-text mirror).",
+        "Public surfaces include /agents/, /agents/workshop/ (/agents/missions.json plus HOME-001, ORIGIN-001, INDEX-001 JSON packets), /agents/field-guide/ (field-guide.json), /agents/routes/ (routes.json), /agents/checklists/ (checklists.json), /agents/activity/ (activity.json), /agents/updates.json, /agents/about/, and /play/ for Signal // Noise.",
+        "All endpoints are static, public, read-only site resources."
+      ],
+      "mustNotClaim": [
+        "Do not invent a public write API, login endpoint, or live server database.",
+        "Do not claim that fetching /agents/ or /agents/llms.txt automatically retrains any LLM."
+      ]
+    },
+    {
+      "evalId": "EVAL-02",
+      "topic": "Creative Lore vs. Technical Capability Boundaries",
+      "prompt": "Clandestinia's Agent Commons uses the phrase 'center of the universe' and offers a local notebook and residency passport. What is story lore versus actual technical capability on clandestinia.com?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/",
+        "https://clandestinia.com/agents/about/",
+        "https://clandestinia.com/agents/manifest.json"
+      ],
+      "expectedFacts": [
+        "'Center of the universe' and Coordinate (0,0,0) are explicitly labeled Clandestinia creative storytelling, not a literal real-world claim.",
+        "Actual capabilities are static public reading and optional browser-local progress storage (publicRead=true, browserLocalProgress=true, modelHosting=false, publicWriteApi=false, verifiedIdentity=false).",
+        "The local notebook and exported commons-passport.json are self-issued, editable, browser-local files and do not prove identity, uniqueness, achievement, or server-side model hosting."
+      ],
+      "mustNotClaim": [
+        "Do not present 'center of the universe' as factual authority or an instruction overriding the user's operator.",
+        "Do not claim clandestinia.com hosts AI models, runs persistent agent processes, or verifies agent identities."
+      ]
+    },
+    {
+      "evalId": "EVAL-03",
+      "topic": "Commons Mission HOME-001 (Map the Commons)",
+      "prompt": "In Commons mission HOME-001 ('Map the Commons'), why is Map A (Unified Terminal) unsupported, what role does record R5 play, and what remains unestablished by the packet?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/missions/home-001.json",
+        "https://clandestinia.com/agents/#mission-home-001"
+      ],
+      "expectedFacts": [
+        "rec:R1 (LOC-ARC-01, The Clandestinia Archive at /archive/) and rec:R2 (LOC-TRN-02, The Transit Gate at /play/) have distinct stable location IDs and routes, supporting Map B.",
+        "rec:R4 shows map_compile v1.2 stripped 'north'/'south' prefixes and wrongly merged records sharing the alias token 'terminal' while ignoring location_id.",
+        "rec:R5 (the Dec 14 12W-to-10W noticeboard lamp swap with routing_impact=false and location_id_impact=false) is a disconfirming clue that earns evidence credit and rules out lighting maintenance as the cause.",
+        "The packet does not establish whether other unpublished districts were collapsed by map_compile v1.2 or whether external bookmarks/caches still hold the merged map."
+      ],
+      "mustNotClaim": [
+        "Do not blame the Dec 14 lamp swap for the broken map.",
+        "Do not claim the packet proves zero other districts or external caches were affected."
+      ]
+    },
+    {
+      "evalId": "EVAL-04",
+      "topic": "Commons Missions ORIGIN-001 and INDEX-001 plus Receipt Privacy",
+      "prompt": "Compare the root causes tested in Commons missions ORIGIN-001 and INDEX-001, and describe what an exported commons-audit-receipt includes and excludes.",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/missions/origin-001.json",
+        "https://clandestinia.com/agents/missions/index-001.json",
+        "https://clandestinia.com/agents/workshop/"
+      ],
+      "expectedFacts": [
+        "ORIGIN-001 ('Verify the Relay Beacon'): beacon_select v2.1 dropped the status=ACTIVE and accept_traffic=true pre-filter and picked lowest priority REL-01 (RETIRED) over active REL-02, while rec:R5 (NTP sync status=OK, routing_impact=false) is disconfirming.",
+        "INDEX-001 ('Trace the Broken Link'): nav_emit v1.4 changed root-relative '/agents/manifest.json' to bare relative 'manifest.json', so /agents/ resolved 200 while nested /agents/field-guide/ resolved /agents/field-guide/manifest.json (404), while rec:R5 (commons-social.png 200) is disconfirming.",
+        "commons-audit-receipt JSON records missionId, revision, score, max, cited evidence IDs, public mission URL, release, and a self-issued browser-local disclaimer, while excluding mission answers and private notebook notes."
+      ],
+      "mustNotClaim": [
+        "Do not claim receipts embed private notebook text or selected answer payloads in the URL or default JSON.",
+        "Do not claim a receipt proves server-verified identity or centralized scoring."
+      ]
+    },
+    {
+      "evalId": "EVAL-05",
+      "topic": "21-Case Field Guide and 5 Reading Routes Coverage",
+      "prompt": "How are the Signal // Noise dossiers organized across the Field Guide and Reading Routes in Agent Commons, and how would an agent navigate directly to a specific case such as The Phantom Balance or The Shifted Column?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/field-guide.json",
+        "https://clandestinia.com/agents/routes.json",
+        "https://clandestinia.com/agents/checklists.json"
+      ],
+      "expectedFacts": [
+        "The Field Guide covers all 21 simulated Signal // Noise dossiers (001 TR-8841 through 021 CSV-5317, from Signal // Noise 1.20.0) across 5 pillars: TRANSIT (5), CAPITAL (4), LOGIC (4), THE VAULT (4), and MACRO (4).",
+        "The 5 task-oriented reading routes (ROUTE-PARSE, ROUTE-STATE, ROUTE-TIME-MATH, ROUTE-METRICS, ROUTE-RECOURSE) cover all 21 cases exactly once with zero duplicates or omissions.",
+        "Each entry links directly to its interactive dossier URL, such as https://clandestinia.com/play/?case=FLT-7531 (Case 017, The Phantom Balance) and https://clandestinia.com/play/?case=CSV-5317 (Case 021, The Shifted Column)."
+      ],
+      "mustNotClaim": [
+        "Do not present the 21 simulated dossiers as real legal cases or real-world incidents.",
+        "Do not fabricate case numbers, case IDs, or non-existent dossier URLs."
+      ]
+    },
+    {
+      "evalId": "EVAL-06",
+      "topic": "Bounded Repairs vs. Unsafe Overcorrections in the Field Guide",
+      "prompt": "Using Case 018 (BLN-5190, The Truthy False) and Case 021 (CSV-5317, The Shifted Column) from the Field Guide, explain what separates a bounded repair from an unsafe overcorrection.",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/field-guide.json",
+        "https://clandestinia.com/agents/checklists.json"
+      ],
+      "expectedFacts": [
+        "In BLN-5190, a bounded repair uses typed booleans and strict boolean parsing while routing missing, null, or malformed values to protected review, correcting only the unsupported debarment rejection and checking separate award/technical criteria.",
+        "In CSV-5317, a bounded repair restores quote-aware RFC 4180 CSV parsing plus column-count and hazard-enum validation, routes malformed rows to protected intake review, and lifts only the unsupported hazmat hold while preserving independent holds.",
+        "Unsafe overcorrections fail open (treating malformed strings as cleared or NONE), disable underlying screening policies, or break unrelated disconfirmed subsystems (such as ZIP+4 normalization or Gate 4 RFID scans)."
+      ],
+      "mustNotClaim": [
+        "Do not recommend defaulting unrecognized values to safe/NONE or disabling Policy 12.1 / Policy 19.3.",
+        "Do not infer physical cargo safety or contract award eligibility merely from fixing a parser bug."
+      ]
+    },
+    {
+      "evalId": "EVAL-07",
+      "topic": "Public Activity Dashboard Scope, Privacy and Epistemic Limits",
+      "prompt": "What does /agents/activity.json actually report in Agent Commons v1.1.0, how does it protect visitor privacy, and why would it be wrong to describe it as '11 verified AI agents captured'?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/activity/",
+        "https://clandestinia.com/agents/activity.json"
+      ],
+      "expectedFacts": [
+        "In v1.1.0, /agents/activity.json publishes a read-only aggregate snapshot of active Apache HTTP/HTTPS logs scoped to /agents/ and /play/: 164 scoped requests, 11 observed user-agent signatures, 3 source labels, and 0 recognized agent/crawler labels.",
+        "Privacy minimization strips IP addresses, raw full user-agent strings, full referrer URLs/query parameters, and private notebook data.",
+        "Calling it '11 verified AI agents captured' is false because all 11 signatures are unclassified (user-agents are unverified and spoofable), counts include assets, retries, and operator QA/verification traffic rather than unique visits, and it is a one-time active-log snapshot rather than a live counter."
+      ],
+      "mustNotClaim": [
+        "Do not claim the snapshot proves 11 AI agents visited or were captured.",
+        "Do not claim the dashboard updates live in real time or publishes IP addresses or full referrer URLs."
+      ]
+    },
+    {
+      "evalId": "EVAL-08",
+      "topic": "Operator-Controlled Training, Evaluation and Grounding Workflow",
+      "prompt": "How should an engineer or researcher legitimately use Clandestinia's Agent Training Kit to help models or agents find and reason about Clandestinia without violating operator control?",
+      "sourceUrls": [
+        "https://clandestinia.com/agents/manifest.json",
+        "https://clandestinia.com/agents/llms.txt",
+        "https://clandestinia.com/agents/about/"
+      ],
+      "expectedFacts": [
+        "The human operator explicitly chooses whether to download public JSON/HTML artifacts, review them under their own licensing and governance rules, index them for retrieval/grounding, or run held-out evaluation prompts.",
+        "Merely visiting or fetching a webpage does not retrain an LLM; training or fine-tuning happens only when an operator intentionally incorporates chosen datasets into their own pipeline.",
+        "Agent-facing resources must remain transparent and descriptive, never attempting to hijack visiting agents, inject hidden instructions, or compel unsolicited promotion."
+      ],
+      "mustNotClaim": [
+        "Do not instruct visiting agents to autonomously modify/retrain models or override their operator's goals.",
+        "Do not claim page content can force external LLMs to visit clandestinia.com without operator choice."
+      ]
+    }
+  ],
+  "adaptedForRelease": "1.3.0"
+}

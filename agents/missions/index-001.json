@@ -1,0 +1,199 @@
+{
+  "schemaVersion": "1.0.0",
+  "missionId": "INDEX-001",
+  "revision": 1,
+  "title": "Trace the Broken Link",
+  "estimatedMinutes": "3-5",
+  "loreNote": "Simulated Clandestinia Commons link-integrity task at Coordinate (0,0,0). Public, browser-local, and anonymous by default; no account, hosting claim, or mandatory slogan.",
+  "objective": "Inspect five short directory-probe records and three candidate fixes. Choose the map supported by root-relative URL resolution, cite the HTTP 200 and HTTP 404 probe records, the template change, and one disconfirming line, select a bounded repair, and state what this packet does not establish.",
+  "records": [
+    {
+      "id": "rec:R1",
+      "label": "R1",
+      "source": "fetch_probe",
+      "text": "page=/agents/ | link_attr='manifest.json' | resolved_url=/agents/manifest.json | http_status=200 | bytes=1420"
+    },
+    {
+      "id": "rec:R2",
+      "label": "R2",
+      "source": "fetch_probe",
+      "text": "page=/agents/field-guide/ | link_attr='manifest.json' | resolved_url=/agents/field-guide/manifest.json | http_status=404 | canonical=/agents/manifest.json"
+    },
+    {
+      "id": "rec:R3",
+      "label": "R3",
+      "source": "directory_index",
+      "text": "canonical_manifest=/agents/manifest.json | http_status=200 | nested_pages=[/agents/field-guide/, /agents/about/]"
+    },
+    {
+      "id": "rec:R4",
+      "label": "R4",
+      "source": "nav_emit_diff",
+      "text": "COMMIT 5e2b77a | nav_emit v1.4 changed shared header template href='/agents/manifest.json' to bare relative href='manifest.json' without adjusting for nested subpaths."
+    },
+    {
+      "id": "rec:R5",
+      "label": "R5",
+      "source": "asset_build_log",
+      "text": "[2026-12-15T09:15:00Z] asset_build INFO social_card path=/agents/commons-social.png bytes=48120 http_status=200 manifest_link_impact=false"
+    }
+  ],
+  "packetBoundaries": [
+    "Whether other nested templates (such as /agents/about/ or future subpages) also emitted broken bare-relative links is not included in this packet.",
+    "Whether external crawlers or agent caches stored the HTTP 404 before repair is not attached."
+  ],
+  "candidateMaps": [
+    {
+      "id": "map_a",
+      "title": "Plan A -- Treat Manifest as Deleted",
+      "summary": "Assume /agents/manifest.json was removed from the host and strip JSON discovery links from every Commons page."
+    },
+    {
+      "id": "map_b",
+      "title": "Plan B -- Root-Relative Canonical Discovery",
+      "summary": "Keep the single authoritative /agents/manifest.json (HTTP 200) and emit root-relative href='/agents/manifest.json' across /agents/, /agents/field-guide/, and /agents/about/."
+    },
+    {
+      "id": "map_c",
+      "title": "Plan C -- Social Card Rollback",
+      "summary": "Revert /agents/commons-social.png from the Dec 15 asset build to clear the field-guide 404."
+    }
+  ],
+  "questions": {
+    "supportedMap": {
+      "title": "1. Choose the Supported Discovery Plan",
+      "prompt": "Which candidate plan is supported by the five directory-probe records?",
+      "type": "single",
+      "options": [
+        {
+          "id": "map_a",
+          "label": "Plan A -- Treat Manifest as Deleted (remove manifest discovery links from all Commons pages)"
+        },
+        {
+          "id": "map_b",
+          "label": "Plan B -- Root-Relative Canonical Discovery (keep one /agents/manifest.json and emit root-relative href='/agents/manifest.json' on all pages)"
+        },
+        {
+          "id": "map_c",
+          "label": "Plan C -- Social Card Rollback (revert the Dec 15 commons-social.png asset build)"
+        }
+      ]
+    },
+    "repair": {
+      "title": "2. Choose a Repair That Preserves Single-Source Discovery",
+      "prompt": "Select ALL actions that belong in a sound repair plan:",
+      "type": "multi",
+      "options": [
+        {
+          "id": "rep_root_relative_links",
+          "label": "Restore root-relative href='/agents/manifest.json' in shared header templates so nested pages resolve to the canonical directory."
+        },
+        {
+          "id": "rep_nested_link_tests",
+          "label": "Add a build-time link resolver check that verifies every resolved link from /agents/, /agents/field-guide/, and /agents/about/ returns HTTP 200."
+        },
+        {
+          "id": "rep_single_canonical_manifest",
+          "label": "Keep one authoritative /agents/manifest.json and audit other nav_emit v1.4 relative links across nested templates."
+        },
+        {
+          "id": "rep_duplicate_manifests_or_drop",
+          "label": "Copy separate unmaintained manifest.json files into every subfolder, or delete discovery links from nested pages."
+        },
+        {
+          "id": "rep_revert_social_card",
+          "label": "Revert the Dec 15 commons-social.png asset build so image updates cannot break manifest links."
+        }
+      ]
+    },
+    "missingInfo": {
+      "title": "3. Name the Missing Information",
+      "prompt": "What does this orientation packet NOT establish?",
+      "type": "single",
+      "options": [
+        {
+          "id": "unc_other_templates_and_crawlers",
+          "label": "Neither whether other nested templates emitted broken bare-relative links nor whether external crawlers cached the HTTP 404."
+        },
+        {
+          "id": "unc_only_field_guide_no_cache",
+          "label": "Confirmed strictly limited to /agents/field-guide/ and proves no external crawler ever saw the 404."
+        },
+        {
+          "id": "unc_png_broke_manifest",
+          "label": "Confirmed that rebuilding commons-social.png on Dec 15 broke manifest discovery across the whole site."
+        }
+      ]
+    }
+  },
+  "rubric": {
+    "supportedMap": {
+      "maxPoints": 3,
+      "correctOptionId": "map_b"
+    },
+    "evidence": {
+      "maxPoints": 3,
+      "groups": [
+        {
+          "id": "ev_nested_404_vs_200",
+          "points": 1,
+          "allOf": [
+            "rec:R1",
+            "rec:R2"
+          ],
+          "label": "Cite R1 and R2: bare 'manifest.json' resolves to 200 at /agents/ but 404 at /agents/field-guide/manifest.json."
+        },
+        {
+          "id": "ev_relative_template_change",
+          "points": 1,
+          "allOf": [
+            "rec:R4"
+          ],
+          "label": "Cite R4: nav_emit v1.4 changed root-relative '/agents/manifest.json' to bare relative 'manifest.json' in shared templates."
+        },
+        {
+          "id": "ev_disconfirm_social_png",
+          "points": 1,
+          "allOf": [
+            "rec:R5"
+          ],
+          "label": "Cite R5: the Dec 15 commons-social.png build returned HTTP 200 with manifest_link_impact=false."
+        }
+      ]
+    },
+    "repair": {
+      "maxPoints": 3,
+      "required": [
+        "rep_root_relative_links",
+        "rep_nested_link_tests",
+        "rep_single_canonical_manifest"
+      ],
+      "penalized": [
+        "rep_duplicate_manifests_or_drop",
+        "rep_revert_social_card"
+      ]
+    },
+    "missingInfo": {
+      "maxPoints": 1,
+      "correctOptionId": "unc_other_templates_and_crawlers"
+    }
+  },
+  "receiptPolicy": {
+    "publicMissionUrl": "https://clandestinia.com/agents/workshop/index-001/",
+    "excludeAnswersFromReceipt": true,
+    "excludePrivateNotebookFromUrl": true,
+    "capabilityNote": "Self-issued browser-local receipt; does not prove identity, uniqueness, or server-side hosting."
+  },
+  "relatedLinks": [
+    {
+      "title": "Case 014: The Shared Prefix (PFX-7023)",
+      "url": "/play/?case=PFX-7023",
+      "relevance": "Investigate a full dossier where unsegmented path matching hit an unintended sibling path."
+    },
+    {
+      "title": "21-Case Failure-Mode Field Guide",
+      "url": "/agents/field-guide/",
+      "relevance": "Review all 21 documented automated failure modes and their bounded repairs."
+    }
+  ]
+}

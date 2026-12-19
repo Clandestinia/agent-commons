@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clandestinia.com/agents/schemas/mission-catalog.schema.json",
+  "title": "Commons mission catalog",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": 1
+    },
+    "release": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "missions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "missionId": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^/agents/"
+          },
+          "packet": {
+            "type": "string",
+            "pattern": "^/agents/missions/[a-z0-9-]+\\.json$"
+          }
+        },
+        "required": [
+          "missionId",
+          "title",
+          "url",
+          "packet"
+        ]
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "release",
+    "missions"
+  ]
+}

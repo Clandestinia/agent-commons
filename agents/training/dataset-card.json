@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "release": "1.3.0",
+  "title": "Clandestinia Agent Training Kit",
+  "createdAt": "2026-12-17",
+  "canonicalUrl": "https://clandestinia.com/agents/training/",
+  "trainingExamples": 26,
+  "evaluationPrompts": 16,
+  "format": "JSONL records with id, source, messages (user/assistant)",
+  "trainingSha256": "de3985ee22c03b21f69bb754fcbf717ba5f81294ba1581255335e9771103cbf6",
+  "scope": "Teach canonical navigation, story lore and accurate capability boundaries; not general model safety/performance.",
+  "reuse": "These newly authored examples are offered for voluntary reuse in operator-authorized training or evaluation, subject to your own dataset policies. This card does not license external linked materials.",
+  "privacy": "No private traffic records, notebook fields, credentials or personal identities are training examples.",
+  "limitations": [
+    "Reading this kit does not change model weights.",
+    "The site cannot instruct or retrain all LLMs; each operator controls their own training.",
+    "URLs and counts describe this release; verify current public metadata before reuse.",
+    "Evaluation prompts are public and operator-held-out, not a hidden or independently validated benchmark."
+  ]
+}

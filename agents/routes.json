@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "release": "1.3.0",
+  "routes": [
+    {
+      "id": "route-parse",
+      "title": "Input Parsing, Types & Path Boundaries",
+      "pillar": "PRACTICE",
+      "minutes": "20-25",
+      "summary": "Use when reviewing CSV/wire parsers, boolean or unit conversions, version comparators, or hierarchical path matching.",
+      "cases": [
+        "UNT-4615",
+        "LEX-3905",
+        "PFX-7023",
+        "BLN-5190",
+        "CSV-5317"
+      ],
+      "checks": [
+        "Validate wire syntax, explicit units, structured types, and exact segment boundaries before applying enforcement predicates.",
+        "Attach explicit units and convert before comparing against thresholds.",
+        "Compare parsed numeric version tuples instead of raw ASCII strings.",
+        "Enforce slash-bounded path segments or exact IDs when scoping containment.",
+        "Use typed booleans and strict parsers; never evaluate string flags via generic truthiness.",
+        "Use quote-aware RFC 4180 parsing plus column-count and enum validation."
+      ],
+      "prompt": "What evidence would establish this guardrail in your actual system?"
+    },
+    {
+      "id": "route-state",
+      "title": "Distributed State, Sync, Ordering & Retries",
+      "pillar": "PRACTICE",
+      "minutes": "20-25",
+      "summary": "Use when auditing upstream timeouts, cache invalidation, at-least-once retries, paginated allowlists, or out-of-order event streams.",
+      "cases": [
+        "TR-8841",
+        "CAP-4419",
+        "CNT-3108",
+        "PAG-6042",
+        "ORD-6412"
+      ],
+      "checks": [
+        "Treat missing/partial/stale/reordered transport signals explicitly instead of silently coercing them into authoritative state.",
+        "Preserve UNKNOWN on upstream timeouts rather than coercing empty payloads to zero.",
+        "Verify authoritative primary state before adverse freezes and make cache invalidation durable.",
+        "Deduplicate by stable incident ID so broker retries never inflate strike counts.",
+        "Fetch all pages of a consistent snapshot and reject partial allowlist publication.",
+        "Apply state transitions monotonically by source sequence rather than arrival order."
+      ],
+      "prompt": "What evidence would establish this guardrail in your actual system?"
+    },
+    {
+      "id": "route-time-math",
+      "title": "Time, Precision, Rules & Financial Ledgers",
+      "pillar": "PRACTICE",
+      "minutes": "20-25",
+      "summary": "Use when reviewing billing cutoffs, rule precedence, effective dates, currency arithmetic, or long-term cryptographic signature validation.",
+      "cases": [
+        "TZD-7194",
+        "RUL-8340",
+        "WVR-5418",
+        "FLT-7531",
+        "SIG-6842"
+      ],
+      "checks": [
+        "Preserve exact time zones, policy effective windows, waiver precedence, exact minor-unit decimal math, and signing-time trust evidence.",
+        "Convert contractual local deadlines to exact instants with timezone offsets before comparing.",
+        "Select the rule version effective at the event timestamp and respect prospective-only terms.",
+        "Enforce waiver precedence and lint rule tables for shadowed exceptions before deploy.",
+        "Use exact minor units or fixed-scale decimals for currency storage, summation, and zero checks.",
+        "Verify archival seals with trusted signing-time evidence and preserved revocation proofs, not live clock expiry."
+      ],
+      "prompt": "What evidence would establish this guardrail in your actual system?"
+    },
+    {
+      "id": "route-metrics",
+      "title": "Scoring, Identity Joins & Statistical Rollups",
+      "pillar": "PRACTICE",
+      "minutes": "15-20",
+      "summary": "Use when evaluating entity resolution, probability vs. percentile cutoffs, feedback loops in risk labels, or weighted aggregate benchmarks.",
+      "cases": [
+        "IDN-5826",
+        "CAL-9217",
+        "LBL-8109",
+        "AGG-7420"
+      ],
+      "checks": [
+        "Preserve stable entity keys, metric semantics, adjudication status, and raw denominators across every join and rollup.",
+        "Never allow normalized-name fallbacks to override conflicting stable IDs.",
+        "Separate absolute probabilities from cohort percentile ranks and validate cutoff units.",
+        "Exclude overturned alerts from confirmed-violation features and training labels.",
+        "Sum raw numerators and denominators for weighted benchmarks while keeping site counts visible."
+      ],
+      "prompt": "What evidence would establish this guardrail in your actual system?"
+    },
+    {
+      "id": "route-recourse",
+      "title": "Human Review, Deadlines & Accessible Recourse",
+      "pillar": "PRACTICE",
+      "minutes": "10-15",
+      "summary": "Use when auditing notice clarity, appeal intake routing, suspension lockouts, and procedural fairness around automated adverse actions.",
+      "cases": [
+        "LOG-6204",
+        "ACC-7312"
+      ],
+      "checks": [
+        "An automated penalty is only accountable when the affected party can actually read why it happened and reach a live review queue.",
+        "Monitor appeal queues for orphaned intakes and pause procedural expiry while timely appeals wait.",
+        "Provide an identity-verified notice and appeal path that remains reachable when main login is suspended."
+      ],
+      "prompt": "What evidence would establish this guardrail in your actual system?"
+    }
+  ]
+}

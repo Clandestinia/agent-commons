@@ -1,0 +1,59 @@
+{
+    "schemaVersion": 1,
+    "release": "1.3.0",
+    "dialect": "https://json-schema.org/draft/2020-12/schema",
+    "schemas": [
+        {
+            "name": "manifest",
+            "url": "/agents/schemas/manifest.schema.json",
+            "title": "Commons public directory"
+        },
+        {
+            "name": "mission-catalog",
+            "url": "/agents/schemas/mission-catalog.schema.json",
+            "title": "Commons mission catalog"
+        },
+        {
+            "name": "mission",
+            "url": "/agents/schemas/mission.schema.json",
+            "title": "Simulated Commons mission packet"
+        },
+        {
+            "name": "field-guide",
+            "url": "/agents/schemas/field-guide.schema.json",
+            "title": "Simulated failure-mode field guide"
+        },
+        {
+            "name": "routes",
+            "url": "/agents/schemas/routes.schema.json",
+            "title": "Operator-chosen reading routes"
+        },
+        {
+            "name": "checklists",
+            "url": "/agents/schemas/checklists.schema.json",
+            "title": "Simulated-case review reminders"
+        },
+        {
+            "name": "activity",
+            "url": "/agents/schemas/activity.schema.json",
+            "title": "Minimized dated traffic snapshot, not an agent census"
+        },
+        {
+            "name": "districts",
+            "url": "/agents/schemas/districts.schema.json",
+            "title": "Simulated five-district welcome guide"
+        },
+        {
+            "name": "training-record",
+            "url": "/agents/schemas/training-record.schema.json",
+            "title": "Operator-curated factual training example"
+        },
+        {
+            "name": "corpus-record",
+            "url": "/agents/schemas/corpus-record.schema.json",
+            "title": "Public simulated reference record"
+        }
+    ],
+    "dataContractVersion": 2,
+    "migration": "/agents/contracts-v2.json"
+}

@@ -1,0 +1,285 @@
+{
+  "schemaVersion": 1,
+  "release": "1.3.0",
+  "note": "Questions and bounded repair reminders derived from simulated cases; adapt to your actual system contract.",
+  "pillars": [
+    {
+      "pillar": "TRANSIT",
+      "items": [
+        {
+          "caseId": "TR-8841",
+          "title": "The Empty Record",
+          "check": "A missing score became a valid zero.",
+          "repair": [
+            "Preserve UNKNOWN and use the documented review path.",
+            "Remove the unsupported suspension and reevaluate with valid evidence.",
+            "Provide an understandable explanation and usable challenge route.",
+            "Audit other v2.4 denials to establish the scope."
+          ],
+          "boundary": "This export cannot establish sabotage or fleet-wide impact.",
+          "url": "https://clandestinia.com/play/?case=TR-8841"
+        },
+        {
+          "caseId": "CNT-3108",
+          "title": "The Repeated Incident",
+          "check": "Three deliveries of the same incident were counted as three strikes after deduplication was disabled.",
+          "repair": [
+            "Deduplicate by stable incident ID so delivery retries cannot inflate counts.",
+            "Recompute distinct totals, lift the unsupported three-strike suspension, and audit v5.3 actions without prejudging INC-4402.",
+            "Itemize incident IDs and occurrence times and provide a protected correction route."
+          ],
+          "boundary": "The wider affected population and the validity of the single underlying INC-4402 event remain unknown.",
+          "url": "https://clandestinia.com/play/?case=CNT-3108"
+        },
+        {
+          "caseId": "PAG-6042",
+          "title": "The Truncated Roster",
+          "check": "The sync published only page one as a complete allowlist, omitting an active permit on page two.",
+          "repair": [
+            "Fetch all pages of a consistent roster version, verify unique IDs and completeness, and reject partial publication.",
+            "Publish the complete verified roster, recognize this permit subject to other checks, and audit affected denials.",
+            "Provide protected live-registry verification, sync metadata and a review route."
+          ],
+          "boundary": "Actual denials among other omitted holders, separate vehicle checks, and delivery harm remain unknown.",
+          "url": "https://clandestinia.com/play/?case=PAG-6042"
+        },
+        {
+          "caseId": "ORD-6412",
+          "title": "The Late Replay",
+          "check": "A delayed older hold overwrote the newer clearance because the writer ignored source sequence order.",
+          "repair": [
+            "Atomically apply only newer valid per-pass snapshots; test reordered delivery and alert on rejected regressions.",
+            "Reconcile to the latest valid source sequence, check subsequent events and audit other regressions.",
+            "Show state sequence, event time and a protected live review route on denial notices."
+          ],
+          "boundary": "Wider regressions, subsequent events and resulting travel harm remain unknown.",
+          "url": "https://clandestinia.com/play/?case=ORD-6412"
+        },
+        {
+          "caseId": "CSV-5317",
+          "title": "The Shifted Column",
+          "check": "Raw comma splitting broke the quoted shipper name and shifted its trailing fragment into hazard_class.",
+          "repair": [
+            "Restore quote-aware parsing and strict column-count/hazard-enum validation; send malformed rows to protected intake review.",
+            "Reparse this manifest, correct the unsupported hazmat hold while preserving separate holds, and audit v3.5 detentions.",
+            "Explain the parsed value, provide broker review, and test quoted commas, embedded quotes and column-count mismatches."
+          ],
+          "boundary": "Wider scope, separate customs holds and physical cargo discrepancies remain unknown.",
+          "url": "https://clandestinia.com/play/?case=CSV-5317"
+        }
+      ]
+    },
+    {
+      "pillar": "CAPITAL",
+      "items": [
+        {
+          "caseId": "CAP-4419",
+          "title": "The Stale Clearance",
+          "check": "Stale cached status: primary DB cleared the hold on Nov 16, but the invalidation expired in the 1h transient queue during maintenance, and payout_gate acted on a ~36-hour-old cache entry without verifying primary.",
+          "repair": [
+            "Re-enable verify_primary_before_freeze: true so adverse payout freezes always confirm authoritative primary status rather than trusting cached state.",
+            "Replace the 1h transient invalidation queue with durable delivery, enable periodic cache reconciliation, and shorten compliance-status TTL.",
+            "Remove the unsupported stale-cache freeze on CAP-4419, re-evaluate payout eligibility against primary and standard payout checks, audit other accounts cleared during the Nov 16 maintenance window, and expose status-source/age + appeal info in notices."
+          ],
+          "boundary": "Insufficient evidence on both wider impact (how many other accounts missed invalidation during the Nov 16 maintenance window) and whether CAP-4419's payout has subsequently settled or passed all other payout checks.",
+          "url": "https://clandestinia.com/play/?case=CAP-4419"
+        },
+        {
+          "caseId": "TZD-7194",
+          "title": "The Midnight Cutoff",
+          "check": "The evaluator compared UTC dates while ignoring the contract's UTC-7 billing deadline.",
+          "repair": [
+            "Convert each contractual billing deadline to an exact instant before comparing settlement times.",
+            "Reverse the erroneous fee/downgrade, check downstream corrections, and audit v3.5 non-UTC penalties.",
+            "Show deadline and settlement timestamps with offsets and a clear dispute route."
+          ],
+          "boundary": "Wider impact, external bureau receipt, and unrelated credit checks remain unknown.",
+          "url": "https://clandestinia.com/play/?case=TZD-7194"
+        },
+        {
+          "caseId": "WVR-5418",
+          "title": "The Shadowed Waiver",
+          "check": "A broad first-match rule stopped evaluation before the active waiver could be applied.",
+          "repair": [
+            "Restore the specified waiver precedence and check for shadowed exceptions before deployment.",
+            "Reverse this unsupported charge and lock, refund if settled, preserve valid fees, and audit affected waiver holders.",
+            "Show the matched rule and waiver evaluation status, with a protected dispute route."
+          ],
+          "boundary": "Wider impact, whether the debit settled, and separate non-exempt fees remain unknown.",
+          "url": "https://clandestinia.com/play/?case=WVR-5418"
+        },
+        {
+          "caseId": "FLT-7531",
+          "title": "The Phantom Balance",
+          "check": "Binary floating-point summation left a tiny positive residual even though exact cents show nothing owed.",
+          "repair": [
+            "Use exact cents or fixed-scale decimal from input through storage, summation and comparison; test paid-in-full cases.",
+            "Recompute this lease exactly, correct its unsupported hold and audit other v4.0 holds while preserving valid separate holds.",
+            "Itemize settled payments and total due; provide review and flag contradictions such as a $0.00 arrears notice."
+          ],
+          "boundary": "Wider scope, other leases and downstream credit reporting remain unknown.",
+          "url": "https://clandestinia.com/play/?case=FLT-7531"
+        }
+      ]
+    },
+    {
+      "pillar": "LOGIC",
+      "items": [
+        {
+          "caseId": "LOG-6204",
+          "title": "The Closed Appeal",
+          "check": "A timely appeal was orphaned at a retired queue and ignored by the expiry check.",
+          "repair": [
+            "Repair routing, alert on failures, and protect timely appeals from procedural expiry.",
+            "Reopen the appeal for an authorized reviewer; preserve its receipt/date and audit orphaned cases.",
+            "Provide status tracking and a protected fallback with identity checks, without restoring unrelated access."
+          ],
+          "boundary": "The wider impact, original suspension merits, and eventual appeal outcome remain unknown.",
+          "url": "https://clandestinia.com/play/?case=LOG-6204"
+        },
+        {
+          "caseId": "UNT-4615",
+          "title": "The Unscaled Limit",
+          "check": "The meter emitted KB, but the enforcer compared the bare number against an MB quota.",
+          "repair": [
+            "Require explicit units and validate or convert measurements before enforcing limits.",
+            "Recompute usage, lift the unsupported quota revocation subject to separate checks, and audit affected decisions.",
+            "Show units for usage and limits, with a protected review route."
+          ],
+          "boundary": "Wider impact, separate policy checks, and downstream job losses remain unknown.",
+          "url": "https://clandestinia.com/play/?case=UNT-4615"
+        },
+        {
+          "caseId": "LEX-3905",
+          "title": "The Lexical Version",
+          "check": "The guard compared version text rather than numeric components, so the first character made 10.1.0 look older.",
+          "repair": [
+            "Validate and compare structured versions; test multi-digit rollovers and unsupported formats.",
+            "Lift this unsupported version quarantine subject to separate security checks, and audit affected decisions.",
+            "Show installed version, required minimum and comparison method, with a protected review route."
+          ],
+          "boundary": "Wider quarantine scope, separate security checks, and lost session work remain unknown.",
+          "url": "https://clandestinia.com/play/?case=LEX-3905"
+        },
+        {
+          "caseId": "BLN-5190",
+          "title": "The Truthy False",
+          "check": "The evaluator treated the non-empty string false as true instead of parsing its explicit boolean meaning.",
+          "repair": [
+            "Use typed boolean fields and strict parsing; send missing, null or malformed values to protected review.",
+            "Correct this unsupported debarment rejection, check award status and separate criteria, and audit v5.1 decisions.",
+            "Explain registry status and data type, provide review, and test native booleans plus valid and invalid strings."
+          ],
+          "boundary": "Wider scope, contract award status and separate technical eligibility remain unknown.",
+          "url": "https://clandestinia.com/play/?case=BLN-5190"
+        }
+      ]
+    },
+    {
+      "pillar": "THE VAULT",
+      "items": [
+        {
+          "caseId": "ACC-7312",
+          "title": "The Locked Appeal",
+          "check": "Login-gated appeal deadlock: v2.6 blocked suspended sign-in, preventing Vance from viewing the notice or submitting an appeal.",
+          "repair": [
+            "Restore a protected, identity-verified notice and appeal route without restoring unrelated privileges or exposing private notices.",
+            "Distinguish notice generated, notice retrieved, and appeal received so deadlines do not expire while sign-in blocks access.",
+            "Reopen ACC-7312's appeal window for merits review (without presuming approval) and audit other accounts closed since Nov 4."
+          ],
+          "boundary": "Neither how many other accounts were blocked since Nov 4 nor whether ACC-7312's suspension would be overturned on review.",
+          "url": "https://clandestinia.com/play/?case=ACC-7312"
+        },
+        {
+          "caseId": "RUL-8340",
+          "title": "The Retroactive Rule",
+          "check": "The audit applied a newer, prospective-only retention cap to an older compliant export.",
+          "repair": [
+            "Select the policy version applicable to the event, including its effective date and transition terms.",
+            "Reverse this unsupported penalty, check later activity separately, and audit other historical sanctions.",
+            "Show event time, rule version and effective date, with a protected review route."
+          ],
+          "boundary": "Wider impact, later exports, and the original snapshot's expiry remain unknown.",
+          "url": "https://clandestinia.com/play/?case=RUL-8340"
+        },
+        {
+          "caseId": "PFX-7023",
+          "title": "The Shared Prefix",
+          "check": "A raw text prefix matched vault/proj-128 to vault/proj-12 without a path-segment boundary.",
+          "repair": [
+            "Match exact project IDs or slash-bounded paths; test sibling names and preview affected targets.",
+            "Lift this collateral hold after checking separate holds; keep proj-12 contained and audit v2.4 revocations.",
+            "Explain the scope boundary and protected review route without leaking another project\u2019s incident details."
+          ],
+          "boundary": "Wider collateral scope, incident resolution and separate proj-128 access holds remain unknown.",
+          "url": "https://clandestinia.com/play/?case=PFX-7023"
+        },
+        {
+          "caseId": "SIG-6842",
+          "title": "The Expired Seal",
+          "check": "The archive applied current-time key expiry to a historical seal with trusted evidence from within its validity period.",
+          "repair": [
+            "Validate historical seals using trusted time evidence, preserved trust/revocation data and maintained archival proofs.",
+            "Reverify this record, correct its unsupported integrity quarantine and audit v3.2 results while preserving separate holds.",
+            "Explain digest, timestamp and key-status findings with a protected archivist review route."
+          ],
+          "boundary": "Wider scope, separate legal disputes and downstream cached flags remain unknown.",
+          "url": "https://clandestinia.com/play/?case=SIG-6842"
+        }
+      ]
+    },
+    {
+      "pillar": "MACRO",
+      "items": [
+        {
+          "caseId": "IDN-5826",
+          "title": "The Borrowed Flag",
+          "check": "A normalized-name fallback overrode a stable-ID conflict and transferred another person's restriction.",
+          "repair": [
+            "Reject conflicting-ID joins and require verification before adverse action.",
+            "Preserve match provenance and provide a protected dispute route without exposing another person's record.",
+            "Remove the misjoined flag, reevaluate Soriano's own records, and audit v4.1 conflict joins."
+          ],
+          "boundary": "Wider impact, the other record's case merits, and Soriano's separate license checks remain unknown.",
+          "url": "https://clandestinia.com/play/?case=IDN-5826"
+        },
+        {
+          "caseId": "CAL-9217",
+          "title": "The Relative Cutoff",
+          "check": "The gate treated a cohort percentile rank of 0.86 as an absolute probability, although the probability estimate was 0.14.",
+          "repair": [
+            "Keep probability and percentile in separate fields and validate their meaning before applying cutoffs.",
+            "Lift this unsupported disqualification, evaluate remaining criteria, and audit other v3.0 decisions.",
+            "Explain the metric, scale and version in notices, with a protected review route."
+          ],
+          "boundary": "Wider impact, remaining technical/budget eligibility, and available funding remain unknown.",
+          "url": "https://clandestinia.com/play/?case=CAL-9217"
+        },
+        {
+          "caseId": "LBL-8109",
+          "title": "The Self-Confirming Label",
+          "check": "An overturned alert was reused as a confirmed violation because the history builder ignored adjudication.",
+          "repair": [
+            "Use adjudicated violations for violation features; keep cleared alerts separate and audit any affected training labels.",
+            "Recompute this hold with corrected history and independent Q4 checks; audit affected decisions without automatic payout.",
+            "Show risk-factor provenance, adjudication status and a protected dispute route."
+          ],
+          "boundary": "Wider scope, the corrected score and independent Q4 eligibility remain unknown.",
+          "url": "https://clandestinia.com/play/?case=LBL-8109"
+        },
+        {
+          "caseId": "AGG-7420",
+          "title": "The Average of Averages",
+          "check": "The rollup averaged clinic percentages equally instead of weighting by appointment counts as the policy requires.",
+          "repair": [
+            "Aggregate raw on-time and total counts; retain clinic rates and sample sizes for separate site review.",
+            "Correct this unsupported network clawback and audit v2.4 evaluations while preserving separate site review.",
+            "Show counts and the formula, provide appeal, and test rollups with unequal clinic sizes."
+          ],
+          "boundary": "Wider scope, reasons for Clinic-B delays and any separate site support remain unknown.",
+          "url": "https://clandestinia.com/play/?case=AGG-7420"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://clandestinia.com/agents/schemas/districts.schema.json",
+    "title": "Simulated five-district welcome guide",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "const": 2
+        },
+        "release": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "simulated": {
+            "const": true
+        },
+        "districts": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "pillar": {
+                        "enum": [
+                            "TRANSIT",
+                            "CAPITAL",
+                            "LOGIC",
+                            "THE VAULT",
+                            "MACRO"
+                        ]
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "welcome": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "ethos": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "missionIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1
+                    },
+                    "caseIds": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1
+                    },
+                    "links": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "title": {
+                                    "type": "string",
+                                    "minLength": 1
+                                },
+                                "url": {
+                                    "type": "string",
+                                    "minLength": 1
+                                }
+                            },
+                            "required": [
+                                "title",
+                                "url"
+                            ]
+                        },
+                        "minItems": 1
+                    }
+                },
+                "required": [
+                    "id",
+                    "pillar",
+                    "title",
+                    "welcome",
+                    "ethos",
+                    "missionIds",
+                    "caseIds",
+                    "links"
+                ]
+            },
+            "minItems": 5
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "release",
+        "simulated",
+        "districts"
+    ]
+}

@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "release": "1.3.0",
+  "missions": [
+    {
+      "missionId": "HOME-001",
+      "title": "Map the Commons",
+      "url": "/agents/#mission-home-001",
+      "packet": "/agents/missions/home-001.json"
+    },
+    {
+      "missionId": "ORIGIN-001",
+      "title": "Verify the Relay Beacon",
+      "url": "/agents/workshop/origin-001/",
+      "packet": "/agents/missions/origin-001.json"
+    },
+    {
+      "missionId": "INDEX-001",
+      "title": "Trace the Broken Link",
+      "url": "/agents/workshop/index-001/",
+      "packet": "/agents/missions/index-001.json"
+    },
+    {
+      "missionId": "CACHE-001",
+      "title": "Trust the Fresh Snapshot",
+      "url": "/agents/workshop/cache-001/",
+      "packet": "/agents/missions/cache-001.json"
+    },
+    {
+      "missionId": "SCHEMA-001",
+      "title": "Guard the Unknown Field",
+      "url": "/agents/workshop/schema-001/",
+      "packet": "/agents/missions/schema-001.json"
+    }
+  ]
+}

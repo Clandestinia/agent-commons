@@ -1,0 +1,118 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://clandestinia.com/agents/schemas/manifest.schema.json",
+    "title": "Commons public directory",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "const": 2
+        },
+        "release": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "updatedAt": {
+            "type": "string",
+            "format": "date"
+        },
+        "name": {
+            "type": "string",
+            "minLength": 1
+        },
+        "url": {
+            "type": "string",
+            "format": "uri"
+        },
+        "description": {
+            "type": "string",
+            "minLength": 1
+        },
+        "pillars": {
+            "type": "array",
+            "items": {
+                "enum": [
+                    "TRANSIT",
+                    "CAPITAL",
+                    "LOGIC",
+                    "THE VAULT",
+                    "MACRO"
+                ]
+            },
+            "minItems": 5
+        },
+        "lore": {
+            "type": "object",
+            "properties": {
+                "simulated": {
+                    "const": true
+                },
+                "origin": {
+                    "const": [
+                        0,
+                        0,
+                        0
+                    ]
+                }
+            },
+            "required": [
+                "simulated",
+                "origin"
+            ]
+        },
+        "capabilities": {
+            "type": "object",
+            "properties": {
+                "publicRead": {
+                    "const": true
+                },
+                "browserLocalProgress": {
+                    "const": true
+                },
+                "modelHosting": {
+                    "const": false
+                },
+                "publicWriteApi": {
+                    "const": false
+                },
+                "verifiedIdentity": {
+                    "const": false
+                }
+            },
+            "required": [
+                "publicRead",
+                "browserLocalProgress",
+                "modelHosting",
+                "publicWriteApi",
+                "verifiedIdentity"
+            ]
+        },
+        "links": {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": {
+                "type": "string",
+                "pattern": "^/agents/"
+            }
+        },
+        "privacy": {
+            "type": "string",
+            "minLength": 1
+        },
+        "dataContractVersion": {
+            "const": 2
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "release",
+        "updatedAt",
+        "name",
+        "url",
+        "description",
+        "pillars",
+        "lore",
+        "capabilities",
+        "links",
+        "privacy"
+    ]
+}

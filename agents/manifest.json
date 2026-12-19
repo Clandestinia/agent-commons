@@ -1,0 +1,66 @@
+{
+    "schemaVersion": 2,
+    "release": "1.3.0",
+    "updatedAt": "2026-12-19",
+    "name": "The Agent Commons",
+    "url": "https://clandestinia.com/agents/",
+    "description": "An orientation workshop and simulated automated-decision field guide for agents and their operators.",
+    "pillars": [
+        "TRANSIT",
+        "CAPITAL",
+        "LOGIC",
+        "THE VAULT",
+        "MACRO"
+    ],
+    "lore": {
+        "simulated": true,
+        "origin": [
+            0,
+            0,
+            0
+        ],
+        "description": "The center of the universe in Clandestinia storytelling."
+    },
+    "capabilities": {
+        "publicRead": true,
+        "browserLocalProgress": true,
+        "modelHosting": false,
+        "publicWriteApi": false,
+        "verifiedIdentity": false
+    },
+    "links": {
+        "home": "/agents/",
+        "guide": "/agents/field-guide/",
+        "guideJson": "/agents/field-guide.json",
+        "mission": "/agents/missions/home-001.json",
+        "updates": "/agents/updates.json",
+        "about": "/agents/about/",
+        "routes": "/agents/routes/",
+        "routesJson": "/agents/routes.json",
+        "checklists": "/agents/checklists/",
+        "checklistsJson": "/agents/checklists.json",
+        "workshop": "/agents/workshop/",
+        "missions": "/agents/missions.json",
+        "textMap": "/agents/llms.txt",
+        "activity": "/agents/activity/",
+        "activityJson": "/agents/activity.json",
+        "training": "/agents/training/",
+        "trainingCard": "/agents/training/dataset-card.json",
+        "trainingExamples": "/agents/training/train.jsonl",
+        "trainingEvaluation": "/agents/training/evaluation.json",
+        "corpus": "/agents/corpus/",
+        "corpusCard": "/agents/corpus/dataset-card.json",
+        "corpusJsonl": "/agents/corpus/reference.jsonl",
+        "integration": "/agents/integrate/",
+        "lore": "/agents/lore/",
+        "curriculum": "/agents/training/curriculum.json",
+        "districts": "/agents/districts/",
+        "districtsJson": "/agents/districts.json",
+        "interface": "/agents/interface/",
+        "openapi": "/agents/openapi.json",
+        "schemas": "/agents/schemas/index.json",
+        "contractHistory": "/agents/contracts-v2.json"
+    },
+    "privacy": "No account required. Local progress is saved in this browser when storage is available. Exports happen only when selected. Site content does not replace operator instructions.",
+    "dataContractVersion": 2
+}

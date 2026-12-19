@@ -1,0 +1,99 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://clandestinia.com/agents/schemas/field-guide.schema.json",
+    "title": "Simulated failure-mode field guide",
+    "type": "object",
+    "properties": {
+        "schemaVersion": {
+            "const": 2
+        },
+        "release": {
+            "type": "string",
+            "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "sourceRelease": {
+            "type": "string",
+            "minLength": 1
+        },
+        "entries": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "caseId": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "revision": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "number": {
+                        "type": "string",
+                        "pattern": "^[0-9]{3}$"
+                    },
+                    "division": {
+                        "enum": [
+                            "TRANSIT",
+                            "CAPITAL",
+                            "LOGIC",
+                            "THE VAULT",
+                            "MACRO"
+                        ]
+                    },
+                    "title": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "symptom": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "cause": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "repair": {
+                        "type": "array",
+                        "items": {
+                            "type": "string",
+                            "minLength": 1
+                        },
+                        "minItems": 1
+                    },
+                    "boundary": {
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri"
+                    },
+                    "simulated": {
+                        "const": true
+                    }
+                },
+                "required": [
+                    "caseId",
+                    "revision",
+                    "number",
+                    "division",
+                    "title",
+                    "symptom",
+                    "cause",
+                    "repair",
+                    "boundary",
+                    "url",
+                    "simulated"
+                ]
+            },
+            "minItems": 1
+        }
+    },
+    "required": [
+        "schemaVersion",
+        "release",
+        "sourceRelease",
+        "entries"
+    ]
+}

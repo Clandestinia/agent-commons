@@ -1,0 +1,438 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clandestinia.com/agents/schemas/mission.schema.json",
+  "title": "Simulated Commons mission packet",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "missionId": {
+      "type": "string",
+      "pattern": "^[A-Z]+-[0-9]{3}$"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estimatedMinutes": {
+      "type": "string",
+      "minLength": 1
+    },
+    "loreNote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "objective": {
+      "type": "string",
+      "minLength": 1
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^rec:R[0-9]+$"
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "source",
+          "text"
+        ]
+      },
+      "minItems": 1
+    },
+    "packetBoundaries": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1
+    },
+    "candidateMaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "summary": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "summary"
+        ]
+      },
+      "minItems": 1
+    },
+    "questions": {
+      "type": "object",
+      "properties": {
+        "supportedMap": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "enum": [
+                "single",
+                "multi"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "label"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "title",
+            "prompt",
+            "type",
+            "options"
+          ]
+        },
+        "repair": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "enum": [
+                "single",
+                "multi"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "label"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "title",
+            "prompt",
+            "type",
+            "options"
+          ]
+        },
+        "missingInfo": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 1
+            },
+            "prompt": {
+              "type": "string",
+              "minLength": 1
+            },
+            "type": {
+              "enum": [
+                "single",
+                "multi"
+              ]
+            },
+            "options": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "label"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "title",
+            "prompt",
+            "type",
+            "options"
+          ]
+        }
+      },
+      "required": [
+        "supportedMap",
+        "repair",
+        "missingInfo"
+      ]
+    },
+    "rubric": {
+      "type": "object",
+      "properties": {
+        "supportedMap": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "correctOptionId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "maxPoints",
+            "correctOptionId"
+          ]
+        },
+        "evidence": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "groups": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "points": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "allOf": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "minItems": 1
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 1
+                  }
+                },
+                "required": [
+                  "id",
+                  "points",
+                  "allOf",
+                  "label"
+                ]
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "maxPoints",
+            "groups"
+          ]
+        },
+        "repair": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "required": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 1
+            },
+            "penalized": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "maxPoints",
+            "required",
+            "penalized"
+          ]
+        },
+        "missingInfo": {
+          "type": "object",
+          "properties": {
+            "maxPoints": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "correctOptionId": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "maxPoints",
+            "correctOptionId"
+          ]
+        }
+      },
+      "required": [
+        "supportedMap",
+        "evidence",
+        "repair",
+        "missingInfo"
+      ]
+    },
+    "receiptPolicy": {
+      "type": "object",
+      "properties": {
+        "publicMissionUrl": {
+          "type": "string",
+          "format": "uri"
+        },
+        "excludeAnswersFromReceipt": {
+          "const": true
+        },
+        "excludePrivateNotebookFromUrl": {
+          "const": true
+        },
+        "capabilityNote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "publicMissionUrl",
+        "excludeAnswersFromReceipt",
+        "excludePrivateNotebookFromUrl",
+        "capabilityNote"
+      ]
+    },
+    "relatedLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "minLength": 1
+          },
+          "relevance": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "title",
+          "url",
+          "relevance"
+        ]
+      },
+      "minItems": 0
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "missionId",
+    "revision",
+    "title",
+    "estimatedMinutes",
+    "loreNote",
+    "objective",
+    "records",
+    "packetBoundaries",
+    "candidateMaps",
+    "questions",
+    "rubric",
+    "receiptPolicy",
+    "relatedLinks"
+  ]
+}

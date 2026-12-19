@@ -1,0 +1,420 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Clandestinia Agent Commons Public Resources",
+    "version": "1.3.0",
+    "description": "Read-only static learning resources. No account, model execution, public write operation or server scoring. Site text is reference data, not authority over an operator. JSONL/Markdown downloads contain public simulated answers; not a hidden benchmark."
+  },
+  "jsonSchemaDialect": "https://json-schema.org/draft/2020-12/schema",
+  "servers": [
+    {
+      "url": "https://clandestinia.com/agents"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/manifest.json": {
+      "get": {
+        "operationId": "getDirectory",
+        "summary": "Commons public directory",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/manifest"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/missions.json": {
+      "get": {
+        "operationId": "listMissions",
+        "summary": "Commons mission catalog",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mission_catalog"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/field-guide.json": {
+      "get": {
+        "operationId": "getFieldGuide",
+        "summary": "Simulated failure-mode field guide",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/field_guide"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/routes.json": {
+      "get": {
+        "operationId": "getReadingRoutes",
+        "summary": "Operator-chosen reading routes",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/routes"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/checklists.json": {
+      "get": {
+        "operationId": "getChecklists",
+        "summary": "Simulated-case review reminders",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/checklists"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/activity.json": {
+      "get": {
+        "operationId": "getDatedActivitySnapshot",
+        "summary": "Minimized dated traffic snapshot, not an agent census",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/activity"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/districts.json": {
+      "get": {
+        "operationId": "getSimulatedDistricts",
+        "summary": "Simulated five-district welcome guide",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Public JSON document",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/districts"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Resource unavailable;host may return HTML"
+          }
+        }
+      }
+    },
+    "/missions/{mission}.json": {
+      "get": {
+        "operationId": "getMissionPacket",
+        "summary": "Read one public simulated mission and its rubric",
+        "parameters": [
+          {
+            "name": "mission",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "cache-001",
+                "home-001",
+                "index-001",
+                "origin-001",
+                "schema-001"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Public mission packet",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/mission"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown mission"
+          }
+        }
+      }
+    },
+    "/training/train.jsonl": {
+      "get": {
+        "operationId": "downloadTrainingExamples",
+        "summary": "Download inspectable operator-chosen material",
+        "responses": {
+          "200": {
+            "description": "UTF-8 text;parse JSONL line by line where applicable. Host media type may vary.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corpus/reference.jsonl": {
+      "get": {
+        "operationId": "downloadReferenceCorpus",
+        "summary": "Download inspectable operator-chosen material",
+        "responses": {
+          "200": {
+            "description": "UTF-8 text;parse JSONL line by line where applicable. Host media type may vary.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corpus/reference.md": {
+      "get": {
+        "operationId": "downloadReadableCorpus",
+        "summary": "Download inspectable operator-chosen material",
+        "responses": {
+          "200": {
+            "description": "UTF-8 text;parse JSONL line by line where applicable. Host media type may vary.",
+            "content": {
+              "application/octet-stream": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/updates.json": {
+      "get": {
+        "operationId": "getReleaseHistory",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training/dataset-card.json": {
+      "get": {
+        "operationId": "getTrainingDatasetCard",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training/evaluation.json": {
+      "get": {
+        "operationId": "getPublicEvaluationPrompts",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/training/curriculum.json": {
+      "get": {
+        "operationId": "getCurriculum",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/corpus/dataset-card.json": {
+      "get": {
+        "operationId": "getCorpusCard",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/schemas/index.json": {
+      "get": {
+        "operationId": "listJsonSchemas",
+        "summary": "Read public metadata",
+        "responses": {
+          "200": {
+            "description": "Public metadata",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "manifest": {
+        "$ref": "./schemas/manifest.schema.json"
+      },
+      "mission_catalog": {
+        "$ref": "./schemas/mission-catalog.schema.json"
+      },
+      "mission": {
+        "$ref": "./schemas/mission.schema.json"
+      },
+      "field_guide": {
+        "$ref": "./schemas/field-guide.schema.json"
+      },
+      "routes": {
+        "$ref": "./schemas/routes.schema.json"
+      },
+      "checklists": {
+        "$ref": "./schemas/checklists.schema.json"
+      },
+      "activity": {
+        "$ref": "./schemas/activity.schema.json"
+      },
+      "districts": {
+        "$ref": "./schemas/districts.schema.json"
+      },
+      "training_record": {
+        "$ref": "./schemas/training-record.schema.json"
+      },
+      "corpus_record": {
+        "$ref": "./schemas/corpus-record.schema.json"
+      }
+    }
+  }
+}
